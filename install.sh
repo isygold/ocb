@@ -114,7 +114,7 @@ exec proot-distro login ubuntu --shared-tmp -- bash -lc "
 " -- "$@"
 WRAP
   chmod +x "$PREFIX/bin/ocb"
-  echo "Done! Run: ocb"
+  echo "✅ done"
 else
   # Native host: Linux/WSL, a proot container, or macOS. Use whatever package
   # manager and install prefix exists instead of assuming Debian with a
@@ -161,7 +161,7 @@ else
   verify_engine "$TMP_ENGINE" || exit 1
   $SUDO install -m 755 "$TMP_ENGINE" "$TARGET_DIR/oc-auto"
   $SUDO ln -sf "$TARGET_DIR/oc-auto" "$TARGET_DIR/ocb"
-  echo "Done! Run: ocb"
+  echo "✅ done"
   case ":$PATH:" in
     *":$TARGET_DIR:"*) ;;
     *) echo "Add $TARGET_DIR to PATH: export PATH=\"$TARGET_DIR:\$PATH\"" ;;
