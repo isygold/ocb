@@ -129,6 +129,18 @@ It prompts for an agent key, display label, binary name, new command, and resume
 
 ---
 
+## Tests
+
+The installer has a sandboxed test suite — no network, and no writes outside a temporary directory:
+
+```bash
+bash tests/install-test.sh
+```
+
+It covers the native (Linux / WSL / macOS / proot) and Termux install paths, package-manager fallbacks, engine-version pinning, and aborted installs. Run it before tagging a release.
+
+---
+
 ## AI & Safety Disclaimer
 
 > [!WARNING]
